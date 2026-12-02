@@ -15,9 +15,7 @@ if (!caBase64) {
   throw new Error("DATABASE_CA_CERT_BASE64 is not configured");
 }
 
-const caCertificate = Buffer
-  .from(caBase64, "base64")
-  .toString("utf8");
+const caCertificate = Buffer.from(caBase64, "base64").toString("utf8");
 
 // SSL dikonfigurasi secara eksplisit melalui CA certificate
 connectionString.searchParams.delete("sslmode");
@@ -25,7 +23,7 @@ connectionString.searchParams.delete("sslmode");
 export const pool = new Pool({
   connectionString: connectionString.toString(),
   ssl: {
-    ca: readFileSync(resolve(process.cwd(), "ca.pem"), "utf8"),
+    ca: caCertificate,
     rejectUnauthorized: true,
   },
 });
